@@ -205,23 +205,17 @@ class RonProxy:
         )
         # balance will be used to check if stake tx succeed or not
         old_balance = balance
+                
+        subnet_info = self.subtensor.subnet(netuid=netuid)
         
-        # calculate base slippage
-        # stake_fee = self.subtensor.get_stake_add_fee(
-        #     amount,
-        #     netuid,
-        #     self.delegator,
-        #     hotkey
-        # )
-        # print(f"stake_fee: {stake_fee}")
-        subnet_info = self.subtensor.all_subnets()[netuid]
-        # received_amount, slippage_pct, slippage_pct_float, rate = (
-        #     self._calculate_slippage_add(subnet_info, amount, stake_fee)
-        # )
         print(f"amount: {amount.tao}")
-        slippage_pct_float = self.get_stake_min_tolerance(amount.tao, netuid)
-        slippage_pct = slippage_pct_float * 100
-        print(f"slippage_pct_float: {slippage_pct_float}")    
+        amount_tao = amount.tao
+        slippage_percentage = subnet_info.tao_to_alpha_with_slippage(amount_tao, percentage=True)
+        min_tolerance = slippage_percentage / 100
+        
+        # slippage_pct_float = self.get_stake_min_tolerance(amount.tao, netuid)
+        # slippage_pct = slippage_pct_float * 100
+        # print(f"slippage_pct_float: {slippage_pct_float}")    
         pool = self.subtensor.subnet(netuid=netuid)
         base_price = pool.price.rao
         
@@ -231,12 +225,14 @@ class RonProxy:
         # print(f"amount: {amount} tao_in: {pool.tao_in} base slippage: {slippage_pct_float}")
         #####
         original_tolerance = 0
-        print(f"tolerance: {tolerance} slippage_pct_float: {slippage_pct_float}")
-        if tolerance > slippage_pct_float * 5:
-            print(f"Too big slippage: {int(tolerance*100/slippage_pct_float)}")
-        if tolerance < slippage_pct_float:
-            original_tolerance = tolerance
-            tolerance = slippage_pct_float * 1.7
+        # print(f"tolerance: {tolerance} slippage_pct_float: {slippage_pct_float}")
+        print(f"tolerance: {tolerance} base tolerance: {min_tolerance}")
+        
+        if tolerance > min_tolerance * 8:
+            print(f"Too big slippage: {int(tolerance/min_tolerance)}")
+        if tolerance < min_tolerance:
+            original_tolerance = tolerance # This is for logging
+            tolerance = min_tolerance * 1.7
         if all:
             confirm = input("Don't care slippage? (y/n)")
             if confirm == "y":
@@ -250,7 +246,7 @@ class RonProxy:
         print(f"----price: {base_price/100000}")
         print(f"----tao amount to stake: {amount}")
 
-        print(f"🚩🚩🚩🚩🚩🚩{Fore.YELLOW}Base Slippage: {Fore.CYAN}{slippage_pct}{Style.RESET_ALL} | {Fore.RED}original: {Fore.MAGENTA}{original_tolerance}{Style.RESET_ALL} | {Fore.GREEN}new: {Fore.BLUE}{tolerance}{Style.RESET_ALL}")
+        print(f"🚩🚩🚩🚩🚩🚩{Fore.YELLOW}Base Slippage: {Fore.CYAN}{slippage_percentage}{Style.RESET_ALL} | {Fore.RED}original: {Fore.MAGENTA}{original_tolerance}{Style.RESET_ALL} | {Fore.GREEN}new: {Fore.BLUE}{tolerance}{Style.RESET_ALL}")
         
         call = self.substrate.compose_call(
             call_module='SubtensorModule',
