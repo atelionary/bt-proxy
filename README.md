@@ -97,6 +97,9 @@ You can use Info.sh
 This will show you multisig-jjpes-jjcom.
 Useful or not?
 
+## Miner register
+python proxy_register.py register --name atel --netuid 120 --hotkey hotkeyss58
+
 # Buy me a coffee!
 
 Just follow me on GitHub and star this repo. Thank you!

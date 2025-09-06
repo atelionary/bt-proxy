@@ -9,8 +9,8 @@ from modules import RonProxy
 from bittensor.utils.balance import Balance
 
 DELEGATOR = {
-    'multisig-jjpes-jjcom': '5H4D7ng7h11TK5qd4XfS8o5QCYMhjsGxQfBXwErDwu1qqAGp',
-    'multisig-jjpes-atel': '5DCrsPVinseArLDByGo11MTQiAnjncQWSMgj4DfLsLduVVtt',
+    'jjcom': '5CF3fFYemt9A4DfdPGQiE8rqMYEeG3ioL3dQHkbX97MqmNBE',
+    'atel': '5CHLb1prLQ4MjA6bYbpPfx1gzvaGpeSfXkk84sMDcNXRQDPd',
 }
 
 def create_parser() -> argparse.ArgumentParser:
