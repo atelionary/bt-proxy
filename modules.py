@@ -473,7 +473,7 @@ class RonProxy:
         else:
             print(f"Error: {error_message}")
 
-    def register_miner(self, netuid: int):
+    def register_miner(self, hotkey: str, netuid: int):
         """
         Add stake to a subnet.
         
@@ -490,7 +490,8 @@ class RonProxy:
             call_module='SubtensorModule',
             call_function='burned_register',
             call_params={
-                "hotkey": self.proxy_wallet.hotkey.ss58_address,
+                # "hotkey": self.proxy_wallet.hotkey.ss58_address,
+                "hotkey": hotkey,
                 "netuid": netuid,
             },
         )

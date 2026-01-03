@@ -204,7 +204,7 @@ def main():
                 all=args.all,
             )
         elif args.command == 'register':
-            ron_proxy.burned_register(
+            ron_proxy.register_miner(
                 hotkey=args.hotkey,
                 netuid=args.netuid,
             )
