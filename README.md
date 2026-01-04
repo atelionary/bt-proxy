@@ -23,6 +23,14 @@ Proxy for Bittensor Staking - Ensuring 100% confidence and security for Subnet a
 - PROXY_WALLET=<your_wallet_name>
 - APPROVER=<approver_address> (another signatory of the multisig address)
 
+## Create Talisman wallet
+
+Install Talisman wallet extension thru talisman.xyz.
+https://talisman.xyz/ Go bittensor section and click getstarted link. It will open new link, here you can click add chrome button. It will result in new Talisman wallet extension on your browser.
+
+In the same browser, open polkadot.js.org/apps, it will sync with talisman wallet created already.
+Create a new wallet in talisman.
+
 ## Add proxy
 
 You need to add proxy to your delegator address.
