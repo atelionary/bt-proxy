@@ -8,7 +8,13 @@ import sys
 from modules import RonProxy
 from bittensor.utils.balance import Balance
 
-
+hotkeys = {
+    'hota': '5GEc6UzXjDCDxcE7cpB8yxW3g83gSNFVQYZJZRYMQXdkBU6Y',
+    'hotb': '5HTWAtx1sD8JH35WrPYMbUvGwvHyxRit8oAAuEcbeD2ed451',
+    'hotc': '5ETyoog2ttXGSu5UhxhrLtjdL1BSbo2SeELdFAp1YBimQuq9',
+    'hotd': '5DkhARQjEv1y694h6kh2tWS8JTTk1tnucmWwmPAVS9JgfePt',
+    'hote': '5CLx6UCpz8mvAorzrspFmRwqDrk9A8ST4HBx2o6E3GcVQ7Wv',
+}
 def create_parser() -> argparse.ArgumentParser:
     """Create and configure the argument parser."""
     parser = argparse.ArgumentParser(
@@ -46,6 +52,7 @@ def create_parser() -> argparse.ArgumentParser:
 
     register_parser = subparsers.add_parser('register', help='Swap stake between subnets')
     register_parser.add_argument('--hotkey', type=str, required=True, help='Hotkey address')
+    register_parser.add_argument('--hotkeyname', type=str, required=True, help='Hotkey name i.e. hota')
     register_parser.add_argument('--netuid', type=int, required=True, help='Source subnet ID')
     register_parser.add_argument('--name', type=str, default=".env", help='Specify the environment')
     
@@ -204,8 +211,10 @@ def main():
                 all=args.all,
             )
         elif args.command == 'register':
+            hotkey = hotkeys[args.hotkeyname]
             ron_proxy.register_miner(
-                hotkey=args.hotkey,
+                # hotkey=args.hotkey,
+                hotkey=hotkey,
                 netuid=args.netuid,
             )
     
